@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 # Create your models here.
 
 class Category(models.Model):
-    name=models.CharField( max_length=100)
+    name=models.CharField( max_length=100,unique=True)
     created_on=models.DateTimeField(auto_now_add=True)
     modeifed_on=models.DateTimeField(auto_now=True)
 
@@ -13,7 +13,7 @@ class Category(models.Model):
 
 
 class Tag(models.Model):
-    name=models.CharField( max_length=100)
+    name=models.CharField( max_length=100,unique=True)
     created_on=models.DateTimeField(auto_now_add=True)
     modeifed_on=models.DateTimeField(auto_now=True)
 

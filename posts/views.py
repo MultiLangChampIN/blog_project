@@ -37,14 +37,11 @@ def create(request):
             category=form.cleaned_data['category']
             tags=form.cleaned_data['tags']
 
-            blog=BlogPost(
-                title=title,
-                content=content,
-                image=image,
-                category=category,
-              
-                )
+            blog = form.save(commit=False)
+            blog.created_by = request.user
             blog.save()
+            blog.tags.set(tags)
+            form.save_m2m() 
             blog.tags.set(tags)
             return redirect('blogpage')
     context={'form':form}
