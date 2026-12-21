@@ -14,10 +14,30 @@
   --navbar-bg: #1a1a1a;
   --navbar-text: #e0e0e0;
   --page-bg: #121212;
-  --text-main: #e0e0e0;
-  --card-bg: #1e1e1e;
+  --text-main: #ffffff;
+  --card-bg: #252525;
   --accent: #bb86fc;
   --text-on-accent: #000000;
+}
+
+/* Dark theme: force all headings and text to white/light */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] div,
+[data-theme="dark"] li,
+[data-theme="dark"] a {
+  color: var(--text-main) !important;
+}
+
+[data-theme="dark"] .post-title,
+[data-theme="dark"] .post-content {
+  color: #ffffff !important;
 }
 
 html { font-family: sans-serif; box-sizing: border-box; }
@@ -141,9 +161,11 @@ body { margin: 0; background-color: var(--page-bg); color: var(--text-main); tra
 }
 
 /* Post Styling */
-.post { border-bottom: 1px solid #ccc; padding: 1rem 0; }
+.post { border-bottom: 1px solid rgba(255,255,255,0.2); padding: 1rem 0; }
 .post-title { color: var(--text-main); }
 .post-content { color: var(--text-main); }
+
+[data-theme="dark"] .post { border-bottom-color: rgba(255,255,255,0.15); }
 
 /* Buttons */
 .btn { padding: 8px 16px; border-radius: 4px; border: none; cursor: pointer; background: var(--accent); color: var(--text-on-accent); }
