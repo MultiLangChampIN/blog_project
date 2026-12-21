@@ -254,7 +254,19 @@ a[aria-current="page"] {
   color: var(--text-dark);
 }
 
-/* Responsive */
+/* Topbar title consistency */
+.topbar .title {
+  color: var(--text-dark);
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+/* Ensure topbar has consistent background */
+.topbar {
+  background-color: var(--card-bg);
+  padding: 1rem 0;
+  margin-bottom: 1rem;
+}
 @media (max-width: 768px) {
   .navbar-links {
     display: none;
