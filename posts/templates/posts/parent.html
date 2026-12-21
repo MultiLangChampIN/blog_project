@@ -36,10 +36,10 @@
             </li>
             {% else %}
              <li>
-                <a href="{% url 'signup'%}" class="{% if request.path == 'users/signup' %}active{%endif%}" >Sign up</a>
+                <a href="{% url 'signup'%}" class="{% if request.path == '/users/signup' %}active{%endif%}" >Sign up</a>
             </li>
              <li>
-                <a href="{% url 'login'%}" class="{% if request.path == 'users/login' %}active{%endif%}" >Log in </a>
+                <a href="{% url 'login'%}" class="{% if request.path == '/users/login' %}active{%endif%}" >Log in </a>
             </li>
 
             {% endif %}
