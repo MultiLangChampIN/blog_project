@@ -14,12 +14,14 @@
         <div class="navbar-logo">
             MY LOGO
         </div>
+
         <!-- Mobile hamburger toggle (hidden on large screens) -->
         <button class="navbar-toggle" aria-label="Toggle navigation">
             <span></span>
             <span></span>
             <span></span>
         </button>
+
         <ul class="navbar-links">
             <li>
                 <a href="{% url 'home'%}" class="{% if request.path == '/' %}active{%endif%}" aria-current="page">home</a>
@@ -35,17 +37,16 @@
                 <a href="{% url 'logoutconfirm' %}" class="{% if request.path == '/users/confirm/logout' %}active{%endif%}">Logout</a>
             </li>
             {% else %}
-             <li>
-                <a href="{% url 'signup'%}" class="{% if request.path == '/users/signup' %}active{%endif%}" >Sign up</a>
+            <li>
+                <a href="{% url 'signup'%}" class="{% if request.path == '/users/signup' %}active{%endif%}">Sign up</a>
             </li>
-             <li>
-                <a href="{% url 'login'%}" class="{% if request.path == '/users/login' %}active{%endif%}" >Log in </a>
+            <li>
+                <a href="{% url 'login'%}" class="{% if request.path == '/users/login' %}active{%endif%}">Log in</a>
             </li>
-
             {% endif %}
         </ul>
 
-        <!-- Theme toggle button (always visible, moves to right on larger screens) -->
+        <!-- Theme toggle button -->
         <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle dark mode">
             🌙
         </button>
