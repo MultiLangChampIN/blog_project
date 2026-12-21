@@ -12,7 +12,7 @@
 
 [data-theme="dark"] {
   --bg-light: #1e1e2f;
-  --bg-dark: #ffffff;
+  --bg-dark: #1e1e2f;
   --text-light: #f8f9fa;
   --text-dark: #212529;
   --accent: #cdf0d9;
@@ -76,10 +76,15 @@ body {
   height: 100%;
   font-size: 1.8rem;
   font-family: cursive;
-  color: var(--accent);
+  color: var(--text-dark);
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+/* Logo color adjustment for dark mode */
+[data-theme="dark"] .navbar-logo {
+  color: var(--accent);
 }
 
 .navbar-links {
@@ -106,6 +111,16 @@ body {
   background-color: var(--card-bg);
   color: var(--text-dark);
   border-radius: 12px;
+}
+
+/* Ensure links are visible in dark mode */
+[data-theme="dark"] .navbar-links a {
+  color: var(--text-dark);
+}
+[data-theme="dark"] .navbar-links a:hover,
+[data-theme="dark"] .navbar-links a.active {
+  background-color: var(--accent);
+  color: var(--text-dark);
 }
 
 /* Mobile navbar */
@@ -240,7 +255,14 @@ body {
   color: var(--text-light);
 }
 .btn-secondary:hover {
-  background-color: #aaaaaa;
+  /* In light mode, use a slightly darker border; in dark mode, use muted gray */
+  background-color: var(--muted);
+  color: var(--text-light);
+}
+
+/* Adjust for dark mode */
+[data-theme="dark"] .btn-secondary:hover {
+  background-color: #555566;
 }
 
 /* Dark mode button in navbar */
