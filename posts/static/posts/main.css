@@ -1,21 +1,25 @@
 :root {
-  --background: #ffffff;
-  --text: #212529;
-  --muted: #888888;
-  --accent: #cdf0d9;
-  --accent-hover: #a3d1b1;
-  --card-bg: #f8f9fa;
-  --border: #dee2e6;
+  --bg-navbar: #2c3e50;
+  --bg-light: #f8f9fa;
+  --bg-dark: #2c3e50;
+  --text-light: #212529;
+  --text-dark: #f8f9fa;
+  --accent: #e74c3c;
+  --accent-hover: #c0392b;
+  --muted: #6c757d;
+  --card-bg: #ffffff;
 }
 
 [data-theme="dark"] {
-  --background: #1e1e2f;
-  --text: #f8f9fa;
-  --muted: #888888;
-  --accent: #cdf0d9;
-  --accent-hover: #a3d1b1;
-  --card-bg: #2d2d44;
-  --border: #444455;
+  --bg-navbar: #2c3e50;
+  --bg-light: #2c3e50;
+  --bg-dark: #1e1e2f;
+  --text-light: #f8f9fa;
+  --text-dark: #212529;
+  --accent: #f1c40f;
+  --accent-hover: #f39c12;
+  --muted: #bdc3c7;
+  --card-bg: #242424;
 }
 
 html {
@@ -31,8 +35,8 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--background);
-  color: var(--text);
+  background-color: var(--bg-light);
+  color: var(--text-light);
   transition: background-color 0.3s, color 0.3s;
 }
 
@@ -40,7 +44,7 @@ body {
 .theme-toggle {
   background: none;
   border: none;
-  color: var(--text);
+  color: var(--text-light);
   font-size: 1.2rem;
   cursor: pointer;
   padding: 4px 8px;
@@ -51,10 +55,10 @@ body {
   background-color: var(--card-bg);
 }
 
-/* Navbar */
+/* Navbar - fixed color, not white in light mode */
 .navbar {
-  background-color: var(--background);
-  color: var(--text);
+  background-color: var(--bg-navbar);
+  color: var(--text-light);
   height: 70px;
   width: 100%;
   display: flex;
@@ -72,13 +76,13 @@ body {
   height: 100%;
   font-size: 1.8rem;
   font-family: cursive;
-  color: var(--text);
+  color: var(--accent);
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-/* Logo switches to accent in dark mode */
+/* Logo adjusts for dark mode */
 [data-theme="dark"] .navbar-logo {
   color: var(--accent);
 }
@@ -96,7 +100,7 @@ body {
 
 .navbar-links a {
   text-decoration: none;
-  color: var(--text);
+  color: var(--text-light);
   font-weight: 500;
   padding: 8px 16px;
   border-radius: 12px;
@@ -104,18 +108,18 @@ body {
 }
 .navbar-links a:hover,
 .navbar-links a.active {
-  background-color: var(--card-bg);
-  color: #212529;
+  background-color: rgba(255,255,255,0.1);
+  color: var(--text-dark);
 }
 
-/* Ensure links have proper contrast in dark mode */
+/* Links in dark mode */
 [data-theme="dark"] .navbar-links a {
-  color: var(--text);
+  color: var(--text-dark);
 }
 [data-theme="dark"] .navbar-links a:hover,
 [data-theme="dark"] .navbar-links a.active {
-  background-color: var(--accent);
-  color: var(--text);
+  background-color: rgba(255,255,255,0.15);
+  color: var(--text-dark);
 }
 
 /* Mobile navbar */
@@ -129,11 +133,11 @@ body {
   display: block;
   width: 25px;
   height: 3px;
-  background-color: var(--text);
+  background-color: var(--text-light);
   transition: transform 0.3s, opacity 0.3s;
 }
 [data-theme="dark"] .navbar-toggle span {
-  background-color: var(--text);
+  background-color: var(--text-dark);
 }
 
 .navbar-links.mobile-active {
@@ -141,7 +145,7 @@ body {
   top: 70px;
   left: 0;
   width: 100%;
-  background-color: var(--background);
+  background-color: var(--bg-navbar);
   flex-direction: column;
   padding: 1rem 0;
   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
@@ -172,13 +176,13 @@ body {
   display: flex;
   gap: 1.5rem;
   margin: 2rem 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--muted);
   padding-bottom: 1.5rem;
 }
 
 .post-img, .post-delete-img {
   flex: 0 0 150px;
-  background-color: var(--border);
+  background-color: var(--muted);
   width: 150px;
   max-height: 100px;
   border-radius: 8px;
@@ -196,7 +200,7 @@ body {
 .post-title {
   font-size: 1.5rem;
   margin: 0 0 0.5rem 0;
-  color: var(--text);
+  color: var(--text-light);
 }
 .post-date {
   color: var(--muted);
@@ -217,7 +221,7 @@ body {
 .post-detail-img {
   width: 100%;
   height: 400px;
-  background-color: var(--border);
+  background-color: var(--muted);
   border-radius: 10px;
   overflow: hidden;
 }
@@ -239,17 +243,19 @@ body {
 }
 .btn-primary {
   background-color: var(--accent);
-  color: var(--text);
+  color: #ffffff;
 }
 .btn-primary:hover {
   background-color: var(--accent-hover);
 }
 .btn-secondary {
-  background-color: var(--border);
-  color: var(--text);
+  background-color: var(--card-bg);
+  color: var(--text-light);
+  border: 1px solid var(--muted);
 }
 .btn-secondary:hover {
   background-color: var(--muted);
+  color: var(--text-light);
 }
 
 /* Dark mode button in navbar */
@@ -260,12 +266,12 @@ body {
 /* Accessibility */
 a[aria-current="page"] {
   font-weight: 600;
-  color: var(--text);
+  color: var(--text-dark);
 }
 
 /* Topbar title consistency */
 .topbar .title {
-  color: var(--text);
+  color: var(--text-light);
   font-size: 1.5rem;
   margin: 0;
 }
